@@ -60,7 +60,7 @@ function kuis(m){
   const Q=SOAL[m].map(s=>({s:s[0],benar:s[1],o:acak(s.slice(1,5)),why:s[5]})), J=[]; let i=0, kirim=false;
   const show=()=>{
     const q=Q[i];
-    page(`<small>Soal ${i+1} dari ${Q.length} • terjawab ${J.filter(Boolean).length}</small>${bar((i+1)*100/Q.length)}${({1:CERITA,3:BACA3,4:BACA4,5:BACA5,6:BACA6})[m]?`<details><summary>Baca teks bacaan</summary>${({1:CERITA,3:BACA3,4:BACA4,5:BACA5,6:BACA6})[m]}</details>`:""}<h3>${q.s}</h3>${q.o.map((o,k)=>`<button class="opt ${J[i]===o?"on":""}" data-k="${k}">${"ABCD"[k]}. ${o}</button>`).join("")}<hr><button id="p" ${i?"":"disabled"}>Sebelumnya</button><button id="x" ${i<Q.length-1?"":"disabled"}>Selanjutnya</button><button id="f">Selesai</button><button id="h">Beranda</button>`);
+    page(`<small>Soal ${i+1} dari ${Q.length} • terjawab ${J.filter(Boolean).length}</small>${bar((i+1)*100/Q.length)}${({1:CERITA,3:BACA3,4:BACA4,5:BACA5,6:BACA6,7:BACA7})[m]?`<details><summary>Baca teks bacaan</summary>${({1:CERITA,3:BACA3,4:BACA4,5:BACA5,6:BACA6,7:BACA7})[m]}</details>`:""}<h3>${q.s}</h3>${q.o.map((o,k)=>`<button class="opt ${J[i]===o?"on":""}" data-k="${k}">${"ABCD"[k]}. ${o}</button>`).join("")}<hr><button id="p" ${i?"":"disabled"}>Sebelumnya</button><button id="x" ${i<Q.length-1?"":"disabled"}>Selanjutnya</button><button id="f">Selesai</button><button id="h">Beranda</button>`);
     app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{J[i]=q.o[b.dataset.k];show()});
     $("#p").onclick=()=>{i--;show()}; $("#x").onclick=()=>{i++;show()}; $("#h").onclick=home;
     $("#f").onclick=async()=>{

@@ -1,5 +1,5 @@
 // GANTI dengan URL Web App Apps Script (berakhiran /exec)
-const GAS_URL = "https://script.google.com/macros/s/AKfycbx6a4KYOCjHtT6jjLwwl033FbS_WmY03ZkQaNJeKt8hUld0Ecx5MtR-OXWTGt0m4Ub6/exec";
+const GAS_URL = "";
 const P = [
 ["📖","Unsur Intrinsik Cerita","Cerita tentang teknologi dan belajar daring."],
 ["🔤","Kosakata, Singkatan, Akronim","Memahami istilah dunia digital."],
@@ -206,3 +206,70 @@ SOAL[6]=[
 ["Iklan di hasil pencarian biasanya ditandai …","Bersponsor atau Iklan","Fakta","Kamus","Surel","Baca labelnya sebelum mengklik."],
 ["Situs meminta alamat rumah untuk melihat artikel. Kamu …","tidak mengisi dan bertanya kepada orang tua","mengisi lengkap","memberi data teman","memberi kata sandi","Jaga data pribadi."],
 ["Urutan pencarian yang baik adalah …","tentukan topik, pilih kata kunci, periksa sumber","sebarkan, baca, cari","klik acak, salin, tutup","salin, pilih topik, baca","Dimulai dari tujuan dan diakhiri pemeriksaan."]];
+// PERTEMUAN 7
+const BACA7="Hujan adalah peristiwa turunnya titik-titik air dari awan ke bumi. Mula-mula, panas matahari membuat air laut, sungai, dan danau menguap. Uap air naik, lalu mendingin sehingga mengembun menjadi titik air dan membentuk awan. Kemudian, titik air bergabung makin besar dan berat. Akhirnya, air jatuh sebagai hujan. Dengan demikian, air di bumi terus berputar dalam siklus.";
+// geser dengan drag, atau tombol ▲ untuk layar sentuh
+let geser;
+const blok=(n,t)=>`<div class="card" draggable="true" data-n="${n}" ondragstart="geser=this" ondragover="event.preventDefault()" ondrop="this.parentNode.insertBefore(geser,this)"><button onclick="const c=this.parentNode;c.previousElementSibling&&c.parentNode.insertBefore(c,c.previousElementSibling)">▲</button> ${t}</div>`;
+function cekSusun(){const u=[...document.querySelectorAll("#susun .card")].map(e=>e.dataset.n).join("");document.getElementById("hsl").textContent=u==="123"?"✅ Tepat! Pernyataan umum → deretan penjelas → interpretasi.":"❌ Belum tepat. Mulai dari pengenalan peristiwa.";}
+HALAMAN[7]=[
+`<p>Menjelaskan proses secara runtut.</p><div class="center hero">☀️💧☁️🌧️🌈</div>`,
+`<h3>Pengetahuan Awal</h3><div class="card center"><details><summary>☀️ Tahap 1</summary>Air menguap</details><details><summary>☁️ Tahap 2</summary>Uap mengembun menjadi awan</details><details><summary>🌧️ Tahap 3</summary>Titik air jatuh sebagai hujan</details></div><ol><li>Mengapa hujan terjadi?</li><li>Bagaimana menjelaskannya secara runtut?</li><li>Apa bedanya dengan cerita?</li></ol><textarea rows="3"></textarea>`,
+`<h3>Tujuan</h3><ul><li>Menemukan struktur teks eksplanasi.</li><li>Menulis teks eksplanasi sederhana.</li></ul>`,
+`<h3>Materi</h3><p><b>Teks eksplanasi</b> menjelaskan bagaimana dan mengapa suatu peristiwa alam, sosial, atau teknologi terjadi. <b>Tujuannya</b> memberi pemahaman.</p><p><b>Ciri:</b> berdasarkan fakta, runtut, memakai istilah yang tepat.</p><p><b>Struktur:</b> pernyataan umum, deretan penjelas, interpretasi (boleh ada).</p><p><b>Konjungsi kausalitas:</b> karena, sebab, sehingga, oleh karena itu. <b>Kronologis:</b> mula-mula, lalu, kemudian, akhirnya.</p><p><b>Langkah menulis:</b> pilih peristiwa → cari informasi → buat urutan → tulis → periksa.</p>`,
+`<h3>Contoh Fenomena Alam: Hujan</h3><p>${BACA7}</p><h3>Contoh Teknologi: Pengiriman Surel</h3><p>Surel adalah pesan digital. Mula-mula pengirim menulis pesan. Kemudian pesan dikirim lewat jaringan ke server. Akhirnya penerima membukanya. Karena itu, pesan dapat sampai dengan cepat.</p>`,
+`<h3>Susun Struktur Teks (seret atau tekan ▲)</h3><div id="susun">${blok(3,"Jadi, pelangi menunjukkan bahwa cahaya matahari terdiri atas beragam warna.")}${blok(2,"Cahaya matahari memasuki tetes air, dibiaskan, dipantulkan, lalu keluar sehingga warnanya terurai.")}${blok(1,"Pelangi adalah lengkungan warna yang tampak di langit.")}</div><button onclick="cekSusun()">Periksa</button><p id="hsl"></p>`,
+`<h3>Ayo Menulis</h3><p>Pilih satu peristiwa, lalu tulis pernyataan umum, penjelasan, dan penutup. Tulisan tersimpan di perangkat ini.</p><textarea rows="8" oninput="try{localStorage.setItem('tulis_'+user,this.value)}catch(e){}" id="tulis"></textarea><button onclick="try{document.getElementById('tulis').value=localStorage.getItem('tulis_'+user)||''}catch(e){}">Buka tulisan tersimpan</button>`,
+`<h3>Rangkuman</h3><p>Teks eksplanasi menjelaskan proses secara runtut dengan pernyataan umum, deretan penjelas, dan interpretasi.</p>`];
+SOAL[7]=[
+["Teks eksplanasi bertujuan …","menjelaskan proses terjadinya sesuatu","menawarkan barang","menghibur dengan tokoh khayalan","mengundang ke pesta","Eksplanasi menjawab mengapa dan bagaimana."],
+["Bagian pertama teks eksplanasi adalah …","pernyataan umum","interpretasi","salam penutup","amanat","Ia mengenalkan peristiwa."],
+["Deretan penjelas berisi …","urutan proses atau sebab-akibat","ajakan membeli","daftar tokoh","salam","Di sinilah proses diuraikan."],
+["Interpretasi adalah …","simpulan atau tanggapan penutup","pengenalan awal","daftar kata sulit","judul","Letaknya di akhir dan boleh tidak ada."],
+["Menurut bacaan, air menguap karena …","panas matahari","angin malam","salju","tanah kering","Tertulis pada kalimat kedua."],
+["Setelah uap air naik, ia …","mendingin lalu mengembun","langsung menjadi tanah","menjadi batu","hilang selamanya","Pendinginan menyebabkan pengembunan."],
+["Kalimat pernyataan umum pada bacaan adalah …","Hujan adalah turunnya titik air dari awan.","Akhirnya air jatuh.","Uap air naik.","Titik air bergabung.","Kalimat pertama mengenalkan hujan."],
+["Konjungsi kausalitas adalah …","sehingga","lalu","mula-mula","akhirnya","Sehingga menunjukkan akibat."],
+["Konjungsi kronologis adalah …","kemudian","karena","sebab","oleh karena itu","Kemudian menunjukkan urutan."],
+["“Jalan licin … hujan turun.” Kata yang tepat …","karena","kemudian","atau","meskipun tidak","Hujan adalah penyebab."],
+["Urutan siklus yang benar …","menguap, mengembun, hujan","hujan, mengembun, mencair batu","mengembun, menguap, hilang","hujan, membeku, padam","Sesuai bacaan."],
+["Perbedaan eksplanasi dan cerita adalah eksplanasi …","berdasarkan fakta tentang proses","harus punya tokoh khayalan","selalu memiliki konflik","berisi amanat dongeng","Fokusnya penjelasan fakta."],
+["Judul yang cocok untuk teks eksplanasi …","Proses Terjadinya Pelangi","Petualangan Si Kancil","Ayo Beli Payung","Surat untuk Ibu","Menunjukkan proses."],
+["Jika matahari tidak memanaskan air, kemungkinan …","penguapan sangat berkurang","hujan makin deras","awan selalu bertambah","air makin cepat menguap","Panas mendorong penguapan."],
+["Mengapa jemuran cepat kering saat panas?","air pada kain lebih cepat menguap","kain menyerap hujan","air berubah menjadi tanah","matahari menambah air","Penerapan konsep penguapan."],
+["Langkah pertama menulis eksplanasi …","menentukan peristiwa","menulis simpulan","mempresentasikan","mencetak sampul","Topik ditentukan dahulu."],
+["Informasi untuk eksplanasi sebaiknya berasal dari …","sumber tepercaya","pesan berantai","tebakan","iklan mainan","Isi harus faktual."],
+["Peristiwa teknologi yang cocok dijelaskan …","cara pesan surel sampai ke penerima","diskon ponsel","nama teman","warna kesukaan","Memiliki proses."],
+["“Oleh karena itu” dipakai untuk menunjukkan …","akibat atau simpulan","urutan alfabet","tempat","sapaan","Menghubungkan sebab dengan akibat."],
+["Kalimat yang paling tepat sebagai interpretasi …","Dengan demikian, hujan penting dalam siklus air.","Hujan adalah titik air.","Mula-mula air menguap.","Lalu uap naik.","Berisi simpulan."]];
+// PERTEMUAN 8
+const BAGIAN=["Tema teks eksplanasi","Kerangka presentasi","Pembukaan","Isi penjelasan","Kesimpulan"];
+function susunPresentasi(){const v=BAGIAN.map((_,i)=>document.getElementById("pr"+i).value.trim()),h=document.getElementById("naskah");h.innerHTML=v.some(x=>!x)?"⚠️ Lengkapi semua bagian.":`<div class="card"><h3>🎤 Naskahku: ${esc(v[0])}</h3>${v.slice(1).map((x,i)=>`<p><b>${BAGIAN[i+1]}:</b> ${esc(x)}</p>`).join("")}<p>Sekarang bacakan dengan suara jelas!</p></div>`;}
+HALAMAN[8]=[
+`<p>Sampaikan karyamu dengan percaya diri.</p><div class="center hero">🎤🧒🏫</div>`,
+`<h3>Pengetahuan Awal</h3><ol><li>Mengapa hasil tulisan perlu dipresentasikan?</li><li>Bagaimana agar mudah dipahami?</li><li>Apa yang dilakukan saat teman presentasi?</li></ol><textarea rows="3"></textarea>`,
+`<h3>Tujuan</h3><ul><li>Mempresentasikan teks eksplanasi dengan jelas.</li><li>Menanggapi dengan santun.</li></ul>`,
+`<h3>Materi</h3><p><b>Presentasi</b> adalah penyampaian informasi secara lisan kepada pendengar. <b>Tujuannya</b> membagikan pengetahuan.</p><p><b>Persiapan:</b> pahami isi, buat kerangka, siapkan gambar, berlatih.</p><p><b>Penyampaian:</b> salam, sebut topik, jelaskan berurutan, simpulkan, buka tanya jawab.</p><p><b>Sikap:</b> suara jelas, bahasa santun, berdiri tegak, tatap pendengar.</p><p><b>Tanggapan:</b> puji hal yang baik, ajukan pertanyaan atau saran dengan sopan.</p><p><b>Etika mendengarkan:</b> diam menyimak, catat, tidak mengejek, angkat tangan sebelum bertanya.</p>`,
+`<h3>Siapkan Presentasimu</h3>${BAGIAN.map((b,i)=>`<b>${b}</b><br><textarea id="pr${i}" rows="${i?3:1}"></textarea><br>`).join("")}<button onclick="susunPresentasi()">Susun Naskah</button><div id="naskah"></div>`,
+`<h3>Rangkuman</h3><p>Siapkan, latih, sampaikan dengan jelas, dan hargai pendengar. Selanjutnya kerjakan asesmen sumatif 20 soal dari Pertemuan 1–8.</p>`];
+SOAL[8]=[
+["“Lani terus berlatih membuat salindia meski dua kali gagal.” Watak Lani …","gigih","pemalas","pemarah","sombong","Ia tidak menyerah."],
+["“Malam itu, di kamar yang sunyi, Bayu belajar daring.” Latar waktunya …","malam hari","kamar","sunyi","belajar daring","Malam menunjukkan waktu."],
+["Tokoh “aku” menceritakan pengalamannya. Sudut pandangnya …","orang pertama","orang ketiga","orang kedua","tanpa pencerita","Kata aku menandai orang pertama."],
+["Sinyal terputus, Edo mencatat lalu bertanya esoknya. Amanatnya …","cari jalan keluar saat ada kendala","hentikan belajar","salahkan orang lain","hindari teknologi","Edo tetap berusaha."],
+["Akronim dalam kalimat “Ibu membawa adik ke Posyandu sebelum ke kantor KTP” …","Posyandu","KTP","kantor","Ibu","Posyandu dibaca sebagai kata."],
+["“Buku ini dapat dibaca luring.” Artinya buku dibaca …","tanpa sambungan internet","hanya di internet","dengan suara keras","di luar rumah","Luring: luar jaringan."],
+["Kalimat fakta adalah …","Kelas kami memiliki 28 siswa.","Kelas kami paling hebat.","Kelas kami sangat indah.","Sebaiknya semua suka kelas kami.","Jumlah siswa dapat dihitung."],
+["“Robot itu memakai dua baterai. Menurutku warnanya keren.” Opininya …","warnanya keren","robot memakai dua baterai","jumlah baterai","robot itu","Ditandai menurutku."],
+["Iklan: “Botol AirKita, isi 600 ml, paling gaya!” Faktanya …","isi 600 ml","paling gaya","nama terdengar indah","pasti disukai","Volume bisa diukur."],
+["Iklan: “Daftar sekarang, kursi terbatas!” Tujuan kalimat ini …","mendesak pembaca bertindak","menjelaskan proses","menceritakan tokoh","menyapa guru","Kalimat persuasif."],
+["Bagian surel yang menunjukkan pokok pesan …","subjek","penerima","salam penutup","nama pengirim","Subjek meringkas isi."],
+["Penutup surel kepada guru yang tepat …","Hormat saya, Sinta","Balas cepat ya!","Dah!","Sudah, gitu aja.","Santun dan jelas."],
+["Surel asing meminta kata sandi. Tindakanmu …","tidak membalas dan memberi tahu orang tua","mengirim sandi","meneruskan ke teman","mengklik semua tautan","Kata sandi rahasia."],
+["Kata kunci terbaik tentang cara menghemat air di rumah …","cara menghemat air di rumah","air","rumah","hemat","Spesifik."],
+["Informasi kesehatan viral tanpa penulis sebaiknya …","dibandingkan dengan sumber resmi","langsung disebarkan","dipercaya karena viral","diberi judul heboh","Periksa sebelum percaya."],
+["Struktur eksplanasi yang tepat …","pernyataan umum, deretan penjelas, interpretasi","salam, isi, penutup","judul, harga, ajakan","orientasi, lelucon, pantun","Sesuai struktur."],
+["“Sungai meluap karena saluran tersumbat.” Konjungsi kausalitasnya …","karena","sungai","meluap","saluran","Karena menunjukkan sebab."],
+["Saat presentasi, sikap yang baik …","menatap pendengar dan bicara jelas","membelakangi kelas","membaca sangat cepat","berbisik","Pesan jadi mudah dipahami."],
+["Tanggapan santun untuk teman …","Penjelasanmu runtut; bisa tambahkan contoh?","Presentasimu payah.","Cepat selesaikan!","Aku tidak mau dengar.","Ada apresiasi dan saran."],
+["Temanmu gugup dan lupa kalimat. Pendengar sebaiknya …","menunggu dengan tenang","menertawakan","berbicara sendiri","meninggalkan kelas","Menghargai penyaji."]];
