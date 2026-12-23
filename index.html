@@ -301,7 +301,7 @@ SOAL[8]=[
 
 const $=s=>document.querySelector(s), app=$("#app");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-let user=localStorage.getItem("srl_user")||"", D={progress:{},history:[]};
+localStorage.removeItem("srl_user"); let user="", D={progress:{},history:[]};
 const toast=m=>{const t=$("#toast");t.textContent=m;t.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display="none",4000)};
 async function api(action,data={}){
   if(!GAS_URL) throw Error("URL backend belum diisi di index.html");
@@ -318,11 +318,11 @@ const best=m=>Math.max(-1,...D.history.filter(h=>h.meeting==m).map(h=>h.score));
 const HERO=`<div class="ilus"><svg viewBox="0 0 640 360" role="img" aria-label="Dua anak belajar mengenal dunia lewat laptop"><defs><linearGradient id="lg" x2="0" y2="1"><stop stop-color="#bfdbfe"/><stop offset="1" stop-color="#eff6ff"/></linearGradient></defs><rect width="640" height="360" rx="24" fill="url(#lg)"/><g transform="translate(320 100)"><circle r="75" fill="#2563eb"/><path d="M-50-40q30-25 55-5t-10 35-35 20-10-50zM15 15q35-15 45 10t-30 40-15-50z" fill="#22c55e"/><g fill="none" stroke="#fff" opacity=".5"><ellipse rx="35" ry="75"/><path d="M-75 0h150"/></g></g><g fill="none" stroke="#1d4ed8" stroke-width="3" stroke-dasharray="6 8"><path d="M150 135Q170 50 240 75M490 135Q470 50 400 75"/></g><g transform="translate(150 0)"><path d="M-55 330q0-105 55-105t55 105z" fill="#dc2626"/><rect x="-12" y="200" width="24" height="32" rx="10" fill="#d99a6c"/><circle cy="172" r="40" fill="#e8b084"/><path d="M-42 172q-4-52 42-50t42 50q-20-8-30-28q-20 26-54 28z" fill="#1f2937"/><circle cx="-14" cy="176" r="4" fill="#1f2937"/><circle cx="14" cy="176" r="4" fill="#1f2937"/><path d="M-13 192q13 11 26 0" stroke="#7c2d12" stroke-width="3" fill="none"/></g><g transform="translate(490 0)"><path d="M-55 330q0-105 55-105t55 105z" fill="#1d4ed8"/><rect x="-12" y="200" width="24" height="32" rx="10" fill="#d99a6c"/><circle cy="172" r="40" fill="#e8b084"/><path d="M-42 172q-4-52 42-50t42 50q-20-8-30-28q-20 26-54 28z" fill="#3f2a1d"/><circle cx="-14" cy="176" r="4" fill="#1f2937"/><circle cx="14" cy="176" r="4" fill="#1f2937"/><path d="M-13 192q13 11 26 0" stroke="#7c2d12" stroke-width="3" fill="none"/></g><rect y="310" width="640" height="50" fill="#a16207"/><g fill="#334155"><path d="M95 250h110v60H95zM435 250h110v60H435z"/><path d="M80 310h140v10H80zM420 310h140v10H420z"/></g><g fill="#93c5fd"><circle cx="150" cy="280" r="9"/><circle cx="490" cy="280" r="9"/></g></svg><img src="hero.jpg" alt="Anak-anak belajar mengenal dunia" hidden onload="this.hidden=false;this.previousElementSibling.remove()" onerror="this.remove()"></div>`;
 function login(){
   $("#nav").innerHTML="";
-  page(`<div class="center awal">${HERO}<div><h1>MENJADI WARGA DUNIA</h1><p>Buka jendela dunia: baca, pikirkan, dan berkaryalah!</p><input id="n" maxlength="40" placeholder="Nama Pengguna (nama lengkap)" value="${esc(user)}"><br><button id="go">MULAI BELAJAR</button></div></div>`);
+  page(`<div class="center awal">${HERO}<div><h1>MENJADI WARGA DUNIA</h1><p>Buka jendela dunia: baca, pikirkan, dan berkaryalah!</p><input id="n" maxlength="40" placeholder="Nama Pengguna (nama lengkap)" autocomplete="off"><br><button id="go">MULAI BELAJAR</button></div></div>`);
   $("#go").onclick=async()=>{
     const v=$("#n").value.trim(); if(v.length<3) return toast("Isi nama minimal 3 huruf");
     user=v; $("#go").disabled=true;
-    try{D=(await api("login")).data;localStorage.setItem("srl_user",user);toast("Berhasil masuk");home()}
+    try{D=(await api("login")).data;toast("Berhasil masuk");home()}
     catch(e){toast("Gagal: "+e.message);$("#go").disabled=false}
   };
 }
