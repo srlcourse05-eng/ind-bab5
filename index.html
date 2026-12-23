@@ -319,7 +319,7 @@ function login(){
   };
 }
 function menu(){
-  const items={Beranda:home,"Daftar Materi":home,"Progres Belajar":hasil,"Hasil Kuis":hasil,"Tentang":tentang,"Ganti Pengguna":()=>{localStorage.removeItem("srl_user");user="";D={progress:{},history:[]};login()}};
+  const items={Beranda:home,"Daftar Materi":home,"Progres Belajar":hasil,"Hasil Kuis":hasil,"Tentang":tentang,"Ganti Pengguna":()=>{localStorage.removeItem("srl_user");user="";D={progress:{},history:[]};JAWAB={};login()}};
   $("#nav").innerHTML="";
   for(const k in items){const b=document.createElement("button");b.textContent=k;b.onclick=items[k];$("#nav").append(b)}
 }
@@ -329,7 +329,33 @@ function home(){
   app.innerHTML+=`<div class="grid">${P.map((p,i)=>`<div class="card"><i>${p[0]}</i><h3>Pertemuan ${i+1}: ${p[1]}</h3><p>${p[2]}</p><small>Status: ${D.progress[i+1]||"Belum dimulai"}${best(i+1)>=0?" • Kuis "+best(i+1):""}</small><br><button onclick="buka(${i+1})">MULAI BELAJAR</button></div>`).join("")}</div>`;
 }
 async function simpan(m,status){
-  await api("saveProgress",{meeting:m,status}); D.progress[m]=status; toast("Tersimpan");
+  const u=user; await api("saveProgress",{meeting:m,status}); if(u!==user) return; D.progress[m]=status; toast("Tersimpan");
+}
+// Penilaian Pengetahuan Awal berdasarkan kata kunci: [pertanyaan, kata kunci, petunjuk]
+const PEMANTIK={
+1:[["Pernahkah kamu belajar menggunakan internet? Ceritakan.","pernah|belum|daring|online|internet|zoom|video","Ceritakan pengalaman belajarmu."],["Apa yang terjadi jika tidak memahami teknologi?","bingung|sulit|kesulitan|tidak bisa|salah|tertinggal|tipu|gagal","Pikirkan kesulitan yang muncul."],["Apakah belajar daring bermanfaat? Mengapa?","manfaat|bisa|mudah|belajar|rumah|jauh|karena|tidak","Jawab ya atau tidak, beri alasan."],["Bagaimana mengetahui pesan sebuah cerita?","baca|simak|dengar|tokoh|amanat|peristiwa|sikap|isi","Apa yang dilakukan pada cerita?"]],
+2:[["Apa arti daring dan luring?","jaringan|internet|online|offline","Hubungkan dengan jaringan internet."],["Apakah singkatan sama dengan akronim? Jelaskan.","beda|tidak|sama|huruf|eja|baca|kata","Perhatikan cara membacanya."],["Mengapa perlu memahami kosakata baru?","paham|mengerti|arti|makna|tahu|salah|bacaan","Apa gunanya saat membaca?"]],
+3:[["Apa perbedaan kedua pernyataan itu?","fakta|opini|pendapat|bukti|benar|perasaan","Mana yang bisa dibuktikan?"],["Jelaskan alasanmu.","karena|bukti|dibuktikan|menurut|orang|setiap|beda","Gunakan kata karena."]],
+4:[["Apa tujuan iklan?","tawar|jual|beli|ajak|bujuk|promosi|informasi|memberi tahu","Mengapa orang membuat iklan?"],["Apakah semua isi iklan fakta?","tidak|bukan|belum|opini|pendapat|sebagian","Perhatikan kata pujian."],["Bagaimana cara membuktikannya?","cek|periksa|bukti|coba|tanya|sumber|banding|hitung","Apa yang bisa kamu lakukan?"]],
+5:[["Pernahkah mengirim pesan lewat internet? Ceritakan.","pernah|belum|pesan|kirim|chat|whatsapp|wa|surel|email","Ceritakan pengalamanmu."],["Apa beda surat biasa dan surel?","kertas|pos|internet|elektronik|cepat|prangko|hp|komputer","Perhatikan alat dan cara kirimnya."],["Mengapa bahasa harus sopan?","hormat|santun|sopan|sakit hati|tersinggung|menghargai|baik|marah","Pikirkan perasaan penerima."]],
+6:[["Bagaimana caramu mencari informasi di internet?","google|bing|cari|ketik|kata kunci|browser|youtube","Apa yang kamu buka dan ketik?"],["Apakah kata yang makin panjang selalu lebih tepat?","tidak|belum|bukan|tepat|jelas|spesifik|singkat","Jawab dan beri alasan."],["Informasi mana yang bisa dipercaya?","resmi|sumber|guru|buku|lembaga|bukti|pemerintah|jelas","Pikirkan asal informasinya."]],
+7:[["Mengapa hujan terjadi?","uap|awan|air|matahari|embun","Mulai dari air yang terkena panas."],["Bagaimana menjelaskan peristiwa secara runtut?","urut|runtut|mula|awal|lalu|kemudian|tahap|akhir","Pikirkan urutan."],["Apa bedanya dengan cerita?","proses|fakta|tokoh|jelas|sebab|khayal","Cerita punya tokoh, lalu eksplanasi?"]],
+8:[["Mengapa hasil tulisan perlu dipresentasikan?","tahu|bagi|berbagi|paham|orang|teman|berani|percaya","Siapa yang mendapat manfaat?"],["Bagaimana agar mudah dipahami?","jelas|pelan|suara|bahasa|urut|gambar|contoh|latih","Pikirkan cara berbicara."],["Apa yang dilakukan saat teman presentasi?","dengar|simak|perhati|diam|hargai|tanya|catat","Sikap pendengar yang baik."]]};
+let JAWAB={};
+function nilaiJawaban(m){
+  let ok=0;
+  PEMANTIK[m].forEach((q,i)=>{
+    const t=(JAWAB[m+"-"+i]||"").trim().toLowerCase();
+    const cocok=t.split(/\s+/).length>=3&&new RegExp("\\b("+q[1]+")").test(t);
+    if(cocok) ok++;
+    document.getElementById("nj"+i).textContent=cocok?"✅ Sesuai dengan pertanyaan.":!t?"✏️ Belum dijawab.":t.split(/\s+/).length<3?"✏️ Terlalu singkat, tulis minimal 3 kata.":"🔁 Belum sesuai. Petunjuk: "+q[2];
+  });
+  document.getElementById("njt").textContent="Hasil: "+ok+" dari "+PEMANTIK[m].length+" jawaban sesuai.";
+}
+function formPemantik(m,html){
+  html=html.replace(/<textarea[\s\S]*?<\/textarea>/g,"");
+  if(m!==3) html=html.replace(/<ol>[\s\S]*?<\/ol>/,"");
+  return html+PEMANTIK[m].map((q,i)=>`<p><b>${i+1}. ${q[0]}</b><br><textarea rows="2" oninput="JAWAB['${m}-${i}']=this.value">${esc(JAWAB[m+"-"+i]||"")}</textarea><br><span id="nj${i}"></span></p>`).join("")+`<button onclick="nilaiJawaban(${m})">Periksa Jawaban</button><h3 id="njt"></h3>`;
 }
 function buka(m){
   if(!D.progress[m]) simpan(m,"Sedang dipelajari").catch(e=>toast("Gagal: "+e.message));
@@ -344,7 +370,7 @@ function buka(m){
   ]:HALAMAN[m]||[`<p>${P[m-1][2]}</p>`,`<h3>Ringkasan Materi</h3><p>${RINGKAS[m]}</p>`];
   let i=0;
   const show=()=>{
-    page(judul+S[i]+`<hr><button id="p" ${i?"":"disabled"}>Sebelumnya</button><button id="x">${i<S.length-1?"Selanjutnya":SOAL[m]?"Kerjakan Kuis":"Ke Beranda"}</button><button id="h">Beranda</button>`);
+    page(judul+(i===1?formPemantik(m,S[i]):S[i])+`<hr><button id="p" ${i?"":"disabled"}>Sebelumnya</button><button id="x">${i<S.length-1?"Selanjutnya":SOAL[m]?"Kerjakan Kuis":"Ke Beranda"}</button><button id="h">Beranda</button>`);
     $("#p").onclick=()=>{i--;show()}; $("#h").onclick=home;
     $("#x").onclick=()=>i<S.length-1?(i++,show()):SOAL[m]?kuis(m):home();
   };
@@ -362,15 +388,21 @@ function kuis(m){
       if(J.filter(Boolean).length<Q.length) return toast("Masih ada soal yang belum dijawab");
       if(kirim) return; kirim=true;
       const benar=Q.filter((q,k)=>J[k]===q.benar).length;
-      try{const r=await api("saveQuiz",{meeting:m,correct:benar,total:Q.length,attemptId:Date.now()+"-"+Math.random()});D=r.data;toast("Nilai tersimpan");akhir(m,Q,J,benar)}
-      catch(e){kirim=false;toast("Gagal menyimpan: "+e.message+". Tekan Selesai lagi.")}
+      akhir(m,Q,J,benar);
+      simpanNilai({meeting:m,correct:benar,total:Q.length,attemptId:Date.now()+"-"+Math.random()},user);
     };
   };
   show();
 }
+async function simpanNilai(data,u){
+  const st=()=>u===user?document.getElementById("st"):null;
+  if(st()) st().textContent="⏳ Menyimpan nilai…";
+  try{const r=await api("saveQuiz",data); if(u!==user) return; D=r.data; if(st()) st().textContent="✅ Nilai tersimpan."; toast("Nilai tersimpan")}
+  catch(e){const x=st(); if(!x) return toast("Gagal menyimpan: "+e.message); x.textContent="⚠️ Nilai belum tersimpan: "+e.message+" "; const t=document.createElement("button"); t.textContent="Simpan Lagi"; t.onclick=()=>simpanNilai(data,u); x.append(t)}
+}
 function akhir(m,Q,J,b){
   const n=b*5, k=n>=90?"Sangat Baik":n>=80?"Baik":n>=70?"Cukup":"Perlu Belajar Lagi";
-  page(`<div class="center"><h1>Nilai: ${n}</h1><h3>${k}</h3><p>Benar ${b} • Salah ${Q.length-b}</p><p>Hebat sudah menyelesaikan! Setiap latihan membuatmu makin pandai. 🌟</p></div>${Q.map((q,i)=>`<details><summary>${J[i]===q.benar?"✅":"❌"} ${i+1}. ${q.s}</summary>Jawabanmu: ${J[i]}<br><b>Benar: ${q.benar}</b><br>${q.why}</details>`).join("")}<button onclick="kuis(${m})">Ulangi Kuis</button><button onclick="buka(${m})">Kembali ke Materi</button><button onclick="home()">Beranda</button>`);
+  page(`<div class="center"><h1>Nilai: ${n}</h1><p id="st"></p><h3>${k}</h3><p>Benar ${b} • Salah ${Q.length-b}</p><p>Hebat sudah menyelesaikan! Setiap latihan membuatmu makin pandai. 🌟</p></div>${Q.map((q,i)=>`<details><summary>${J[i]===q.benar?"✅":"❌"} ${i+1}. ${q.s}</summary>Jawabanmu: ${J[i]}<br><b>Benar: ${q.benar}</b><br>${q.why}</details>`).join("")}<button onclick="kuis(${m})">Ulangi Kuis</button><button onclick="buka(${m})">Kembali ke Materi</button><button onclick="home()">Beranda</button>`);
 }
 function hasil(){
   const s=P.map((_,i)=>best(i+1)).filter(v=>v>=0), sum=best(8);
